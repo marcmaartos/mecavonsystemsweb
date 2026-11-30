@@ -69,9 +69,9 @@ export const CALCULATOR = {
 };
 
 export const PILOT = {
-  text: "Primer mes de Taller Pro a 990 €",
+  text: "Precio de lanzamiento para los primeros talleres",
   /** Línea pequeña bajo el texto del banner. */
-  note: "Después 1.490 €/mes · Solo 3 talleres · Sin permanencia",
+  note: "Solo 3 talleres · Sin permanencia · A cambio, solo te pedimos tu opinión",
 };
 
 export type PlanFeature = {
@@ -89,12 +89,14 @@ export const PLANS: {
   /** Título dentro de la caja verde de funcionalidades. */
   boxTitle: string;
   features: PlanFeature[];
+  /** Garantía destacada bajo la lista de servicios. */
+  guarantee?: string;
   /** Nota bajo la lista (solo si el plan tiene ganchos). */
   hookNote?: string;
 }[] = [
   {
     name: "Taller",
-    price: 890,
+    price: 149,
     goal: "Para que no se te escape ningún cliente",
     boxTitle: "Qué incluye",
     features: [
@@ -102,15 +104,15 @@ export const PLANS: {
       { text: "Citas, confirmación y recordatorios" },
       { text: "Seguimiento de presupuestos por WhatsApp" },
       { text: "Aviso de vehículo listo y traspaso a una persona" },
-      { text: "1 campaña de reactivación de clientes al trimestre", hook: true },
-      { text: "Petición de reseñas en Google a 20 clientes al mes", hook: true },
-      { text: "Informe mensual con «lo que podrías recuperar con Pro»", hook: true },
+      { text: "1 campaña de reactivación de clientes al trimestre" },
+      { text: "Petición de reseñas en Google a 20 clientes al mes" },
+      { text: "Informe mensual de llamadas y dinero recuperado" },
     ],
-    hookNote: "Incluye una muestra de Taller Pro",
+    guarantee: "Si en 30 días no te hemos traído llamadas recuperadas, no pagas.",
   },
   {
     name: "Taller Pro",
-    price: 1490,
+    price: 349,
     goal: "Para llenar la agenda, no solo ordenarla",
     featured: true,
     includes: "Todo lo del Taller, sin límites, más:",

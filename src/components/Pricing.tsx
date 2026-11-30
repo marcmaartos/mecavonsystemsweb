@@ -1,4 +1,4 @@
-import { BadgeEuro, Check, Star, TrendingUp } from "lucide-react";
+import { BadgeEuro, Check, ShieldCheck, Star, TrendingUp } from "lucide-react";
 import { CTA_HREF, CTA_LABEL, PILOT, PLANS, PRICING_PERKS } from "@/config";
 
 const price = new Intl.NumberFormat("es-ES", { useGrouping: "always" } as Intl.NumberFormatOptions);
@@ -6,7 +6,7 @@ const price = new Intl.NumberFormat("es-ES", { useGrouping: "always" } as Intl.N
 const PERK_ICONS = { zero: BadgeEuro, upgrade: TrendingUp };
 
 /** Caja verde clara de la lista de funcionalidades: la misma en los dos packs. */
-const featuresBox = "flex-1 rounded-xl border border-teal/30 bg-teal/5 p-5";
+const featuresBox = "rounded-xl border border-teal/30 bg-teal/5 p-5";
 const featuresBoxTitle = "mb-3 text-sm font-semibold text-teal-700";
 
 /** Mismo botón en los dos packs: verde sólido, texto blanco, mismo tamaño, radio y hover. */
@@ -67,7 +67,7 @@ export function Pricing() {
               </p>
 
               {plan.includes && <p className="mt-7 text-sm font-semibold text-navy">{plan.includes}</p>}
-              {/* Misma caja en los dos packs. flex-1 la estira para que el botón quede alineado en ambas tarjetas. */}
+              {/* Misma caja en los dos packs. El contenedor crece (flex-1), no la caja: así los botones quedan alineados. */}
               <div className={`${plan.includes ? "mt-3" : "mt-7"} flex flex-1 flex-col`}>
                 <div className={featuresBox}>
                 <p className={featuresBoxTitle}>{plan.boxTitle}</p>
@@ -88,6 +88,12 @@ export function Pricing() {
                 </ul>
                 </div>
               </div>
+              {plan.guarantee && (
+                <p className="mt-5 flex items-center gap-2 rounded-lg bg-paper px-3 py-2 text-sm font-medium text-navy">
+                  <ShieldCheck size={16} strokeWidth={2} className="shrink-0 text-teal" aria-hidden="true" />
+                  {plan.guarantee}
+                </p>
+              )}
               {plan.hookNote && (
                 <p className="mt-5 flex items-center gap-2 rounded-lg bg-paper px-3 py-2 text-sm font-medium text-navy">
                   <Star size={16} strokeWidth={2} className="shrink-0 fill-teal text-teal" aria-hidden="true" />
