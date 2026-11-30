@@ -16,7 +16,7 @@ export default function CookiesPage() {
       sections={[
         {
           title: "Quién es el responsable",
-          body: <LegalIdentity />,
+          body: <LegalIdentity showAddress={false} />,
         },
         {
           title: "Qué son las cookies",

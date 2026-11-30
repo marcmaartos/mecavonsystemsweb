@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CalendarCheck, FileClock, FileCheck2, PhoneMissed, Check } from "lucide-react";
+import { BellRing, CalendarCheck, MessageCircle, PhoneMissed, Check } from "lucide-react";
 import { CTA_HREF, CTA_LABEL, CTA_SUBTEXT } from "@/config";
 import { photoExists, photoSrc } from "./Photo";
 
@@ -16,22 +16,22 @@ const ACTIVITY = [
     detail: "Mecavon le escribió por WhatsApp al minuto",
   },
   {
-    time: "09:31",
+    time: "09:15",
+    icon: MessageCircle,
+    title: "Cliente responde",
+    detail: "Quiere cambiar las pastillas de freno",
+  },
+  {
+    time: "09:15",
+    icon: BellRing,
+    title: "Aviso al jefe",
+    detail: "Te llega su nombre y lo que necesita",
+  },
+  {
+    time: "09:40",
     icon: CalendarCheck,
-    title: "Cita reservada",
-    detail: "Cambio de pastillas, jueves a las 10:00",
-  },
-  {
-    time: "11:05",
-    icon: FileClock,
-    title: "Presupuesto sin respuesta",
-    detail: "3 días esperando. Recordatorio enviado",
-  },
-  {
-    time: "12:48",
-    icon: FileCheck2,
-    title: "Presupuesto aceptado",
-    detail: "Embrague Seat León",
+    title: "Cita apuntada",
+    detail: "Jueves a las 10:00",
   },
 ];
 
@@ -60,14 +60,17 @@ export function Hero() {
 
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
+          <p className="mb-4 text-sm font-bold text-white/85">
+            Automatización creada por un mecánico, para talleres
+          </p>
           <h1 className="text-balance text-[2.6rem] font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.1rem]">
             Tú reparas.
             <br />
             Mecavon se encarga del resto.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-mist">
-            Contestamos por WhatsApp las llamadas que no coges, seguimos tus presupuestos y avisamos
-            cuando toca volver.
+            Recupera las llamadas que pierdes. Si en 30 días no te hemos traído llamadas
+            recuperadas, no pagas.
           </p>
 
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-8">
@@ -80,7 +83,7 @@ export function Hero() {
                 {CTA_LABEL}
               </a>
               {/* Interlineado 1,5 en línea: la regla global de párrafos (1,6) prevalece sobre las clases leading-*. */}
-              <p className="mt-3.5 mb-2 text-sm text-mist/80" style={{ lineHeight: 1.5 }}>
+              <p className="mt-3.5 mb-2 text-sm text-white" style={{ lineHeight: 1.5 }}>
                 {CTA_SUBTEXT}
               </p>
             </div>
@@ -102,7 +105,7 @@ export function Hero() {
         <div className="lg:col-span-5">
           <figure className="rounded-2xl bg-white p-5 text-navy shadow-2xl shadow-black/25 sm:p-6">
             <figcaption className="flex items-center justify-between border-b border-line pb-4">
-              <span className="font-semibold">Hoy en tu taller</span>
+              <span className="font-semibold">Esta semana en tu taller</span>
               <span className="rounded-full bg-paper px-2.5 py-1 text-xs font-medium text-graphite">
                 Ejemplo
               </span>
@@ -110,7 +113,7 @@ export function Hero() {
 
             <ol className="divide-y divide-line">
               {ACTIVITY.map(({ time, icon: Icon, title, detail }) => (
-                <li key={time} className="flex gap-4 py-4">
+                <li key={title} className="flex gap-4 py-4">
                   <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-paper text-navy">
                     <Icon size={20} strokeWidth={2} aria-hidden="true" />
                   </span>
@@ -124,9 +127,12 @@ export function Hero() {
                 </li>
               ))}
             </ol>
+            <p className="pb-3 pl-14 text-xs text-graphite">
+              + 4 llamadas más recuperadas esta semana
+            </p>
 
             <div className="flex items-center justify-between rounded-xl bg-navy px-4 py-3.5 text-white">
-              <span className="text-sm text-mist">Trabajo recuperado hoy</span>
+              <span className="text-sm text-mist">Trabajo recuperado esta semana</span>
               <span className="text-xl font-bold tabular-nums">780 €</span>
             </div>
           </figure>

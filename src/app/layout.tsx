@@ -12,11 +12,11 @@ const poppins = Poppins({
 });
 
 const description =
-  "Automatización gestionada para talleres: atendemos las llamadas perdidas por WhatsApp, cerramos citas, seguimos presupuestos y hacemos que tus clientes vuelvan. Auditoría gratuita.";
+  "Automatización creada por un mecánico, para talleres. Recupera las llamadas que pierdes. Si en 30 días no te hemos traído llamadas recuperadas, no pagas.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Mecavon Systems | Automatización para talleres de automoción",
+  title: "Mecavon Systems | Automatización creada por un mecánico, para talleres",
   description,
   alternates: { canonical: "/" },
   openGraph: {

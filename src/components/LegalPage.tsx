@@ -5,12 +5,12 @@ import { CONTACT_EMAIL, HOLDER, HOLDER_TEXT, PHONE, SITE_URL } from "@/config";
 
 export type LegalSection = { title: string; body: ReactNode };
 
-/** Datos del titular y de contacto: idénticos en aviso legal, privacidad y cookies. */
-export function LegalIdentity() {
+/** Datos del titular y de contacto. El domicilio solo se muestra en aviso legal y privacidad. */
+export function LegalIdentity({ showAddress = true }: { showAddress?: boolean }) {
   return (
     <ul className="list-disc space-y-1 pl-5">
       <li>Titular: {HOLDER_TEXT}</li>
-      <li>Domicilio: {HOLDER.city}, España</li>
+      {showAddress && <li>Domicilio: {HOLDER.city}, España</li>}
       <li>Email: {CONTACT_EMAIL}</li>
       <li>Teléfono: {PHONE.cardDisplay}</li>
       <li>Web: {SITE_URL}</li>
